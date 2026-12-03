@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09231f">
+  <meta name="description" content="Wedding celebration of Louis Nyirongo and Faith Mugawa — 28 December 2026.">
+  <title>Louis &amp; Faith | Wedding Celebration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="invitation-gate" id="invitationGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate-card">
+      <div class="gate-seal">L <span>&amp;</span> F</div>
+      <p class="eyebrow">A LOVE STORY · A DAY TO REMEMBER</p>
+      <h2 id="gateTitle">Louis <em>&amp;</em><br>Faith</h2>
+      <div class="gate-rule"><span></span> MONDAY · 28 DECEMBER 2026 <span></span></div>
+      <p class="gate-copy">Together with their families,<br>invite you to celebrate their forever.</p>
+      <button class="primary-button" id="openInvitation">ENTER THE CELEBRATION <span>✧</span></button>
+      <p class="gate-foot">PLEASE ENJOY THE EXPERIENCE · MALAWI</p>
+      <div class="gate-scroll-cue" aria-hidden="true">SCROLL INTO OUR STORY <span>↓</span></div>
+    </div>
+  </div>
+  <button class="music-toggle" id="musicToggle" aria-label="Play background music" title="Play background music"><span class="music-note">♫</span><span class="music-label">PLAY MUSIC</span></button>
+  <audio id="weddingMusic" preload="none">
+    <source src="audio/original-wedding-instrumental.mp3" type="audio/wav">
+  </audio>
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+  <div class="top-line"></div>
+  <header class="hero" id="home">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Louis and Faith home">L <span>&amp;</span> F</a>
+      <span class="nav-note">A CELEBRATION OF LOVE</span>
+      <button class="nav-menu-toggle" id="navMenuToggle" type="button" aria-expanded="false" aria-controls="mainNavLinks" aria-label="Open navigation menu"><span></span><span></span><span></span></button>
+      <div class="nav-links" id="mainNavLinks">
+        <a href="#home">HOME</a>
+        <a href="#programme">PROGRAMME</a>
+        <a href="#rsvp">RSVP</a>
+        <a href="#rsvp-contacts">RSVP CONTACTS</a>
+        <a href="#guestbook">GUEST WISHES</a>
+        <a href="#guest-photos">GUEST PHOTOS</a>
+        <a class="nav-admin-link" href="admin.html">RSVP ADMIN <span aria-hidden="true">↗</span></a>
+        <a class="nav-admin-link" href="admin.html#photos">PHOTO ADMIN <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <p class="eyebrow">TOGETHER WITH THEIR FAMILIES</p>
+      <h1>Louis <span>&amp;</span><br>Faith</h1>
+      <div class="ornament"><span></span> ✦ <span></span></div>
+      <p class="invite">Joyfully invite you to celebrate<br>their wedding day</p>
+      <p class="date">MONDAY <b>•</b> 28 DECEMBER 2026</p>
+      <a class="primary-button" href="#details">VIEW THE CELEBRATION</a>
+    </div>
+    <div class="hero-bottom">WITH LOVE, WE BEGIN FOREVER</div>
+  </header>
+
+  <main>
+    <section class="intro section">
+      <p class="eyebrow">TWO HEARTS, ONE JOURNEY</p>
+      <h2>A day to remember.<br><em>A love to celebrate.</em></h2>
+      <p class="intro-copy">With grateful hearts, Louis and Faith would be delighted to have you share in the joy of their special day.</p>
+    </section>
+
+    <section class="gallery section" aria-label="Couple photo slideshow">
+      <div class="section-heading">
+        <p class="eyebrow">OUR MOMENTS</p>
+        <h2>Captured in love</h2>
+      </div>
+      <div class="slideshow">
+        <div class="slide active"><img src="images/photo1.jpg" alt="Louis and Faith standing together in coordinated blue outfits" loading="lazy"></div>
+        <div class="slide"><img src="images/photo2.jpg" alt="Louis and Faith in elegant black outfits" loading="lazy"></div>
+        <div class="slide"><img src="images/photo3.jpg" alt="Louis and Faith posing together in blue outfits" loading="lazy"></div>
+        <div class="slide invitation-slide"><img src="images/gallery-invitation.webp" alt="Louis and Faith's wedding invitation card" loading="lazy"></div>
+        <div class="slide"><img src="images/gallery-portrait-1.webp" alt="Louis and Faith posing back to back in coordinated blue outfits" loading="lazy"></div>
+        <div class="slide"><img src="images/gallery-portrait-2.webp" alt="Louis and Faith in matching navy suits" loading="lazy"></div>
+        <button class="slide-arrow prev" aria-label="Previous photo">&#10094;</button>
+        <button class="slide-arrow next" aria-label="Next photo">&#10095;</button>
+        <div class="dots">
+          <button class="dot active" aria-label="Show photo 1"></button>
+          <button class="dot" aria-label="Show photo 2"></button>
+          <button class="dot" aria-label="Show photo 3"></button>
+          <button class="dot" aria-label="Show photo 4"></button>
+          <button class="dot" aria-label="Show photo 5"></button>
+          <button class="dot" aria-label="Show photo 6"></button>
+        </div>
+      </div>
+      <p class="gallery-note">A few favourite moments from the couple’s story.</p>
+    </section>
+
+
+    <section class="film-section section" aria-label="The couple's wedding video">
+      <div class="film-inner">
+        <p class="eyebrow">A LITTLE MORE OF OUR STORY</p>
+        <h2>Love, in <em>motion.</em></h2>
+        <p class="film-copy">Relive a few beautiful moments of Louis and Faith's journey together.</p>
+        <div class="film-frame">
+          <div class="film-topline"><span> LOUIS &amp; FAITH </span><span>OUR STORY · 2026</span></div>
+          <video controls playsinline preload="metadata" poster="images/photo1.jpg">
+            <source src="video/louis-faith-wedding-video.mp4" type="video/mp4">
+            Your browser does not support HTML video.
+          </video>
+          <div class="film-caption"><span>✦</span> A MOMENT TO TREASURE <span>✦</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="countdown-section">
+      <p class="eyebrow">COUNTING DOWN TO FOREVER</p>
+      <h2>Until we say “I do”</h2>
+      <div class="countdown" id="countdown">
+        <div><strong id="days">--</strong><span>DAYS</span></div>
+        <div><strong id="hours">--</strong><span>HOURS</span></div>
+        <div><strong id="minutes">--</strong><span>MINUTES</span></div>
+        <div><strong id="seconds">--</strong><span>SECONDS</span></div>
+      </div>
+    </section>
+
+    <section class="details section" id="details">
+      <div class="section-heading">
+        <p class="eyebrow">PLEASE JOIN US</p>
+        <h2>The celebration</h2>
+      </div>
+      <div class="event-grid">
+        <article class="event-card">
+          <div class="event-icon">✧</div>
+          <p class="eyebrow">THE CEREMONY</p>
+          <h3>Wedding Officiation</h3>
+          <p class="event-venue">Christ Embassy Excel Centre</p>
+          <p class="event-location">Area 49, near PLFM</p>
+          <div class="event-time">08:00 AM</div>
+          <p class="event-date">Monday, 28 December 2026</p>
+          <a class="map-button" href="https://share.google/LYzVTqCZaI2UFdZ2o" target="_blank" rel="noopener noreferrer">GET DIRECTIONS <span>↗</span></a>
+        </article>
+        <article class="event-card featured">
+          <div class="event-icon">✧</div>
+          <p class="eyebrow">LET'S CELEBRATE</p>
+          <h3>Wedding Reception</h3>
+          <p class="event-venue">Elian and Evelyn Events Centre</p>
+          <p class="event-location">Area 49</p>
+          <div class="event-time">01:30 PM</div>
+          <p class="event-date">Monday, 28 December 2026</p>
+          <a class="map-button" href="https://share.google/9WmIG0BUZfybzIgqW" target="_blank" rel="noopener noreferrer">GET DIRECTIONS <span>↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="programme section" id="programme">
+      <div class="section-heading">
+        <p class="eyebrow">THE DAY, BEAUTIFULLY PLANNED</p>
+        <h2>Wedding programme</h2>
+        <p class="programme-intro">A few moments that will make this day unforgettable.</p>
+      </div>
+      <div class="programme-list">
+        <article class="programme-item"><span class="programme-time">08:00 AM</span><span class="programme-line"></span><div><h3>Wedding officiation</h3><p>Christ Embassy Excel Centre · Area 49</p></div></article>
+        <article class="programme-item"><span class="programme-time">01:30 PM</span><span class="programme-line"></span><div><h3>Wedding reception</h3><p>Elian and Evelyn Events Centre · Area 49</p></div></article>
+        <article class="programme-item"><span class="programme-time">TO BE ANNOUNCED</span><span class="programme-line"></span><div><h3>Celebration &amp; festivities</h3><p>Further programme details will be shared by the couple.</p></div></article>
+      </div>
+    </section>
+
+    <section class="rsvp-section section" id="rsvp">
+      <div class="section-heading">
+        <p class="eyebrow">KINDLY RESPOND</p>
+        <h2>Will you celebrate with us?</h2>
+        <p class="programme-intro">Please let Louis and Faith know if you will be joining their special day.</p>
+      </div>
+      <form class="rsvp-form" id="rsvpForm">
+        <div class="rsvp-fields">
+          <div><label for="rsvpName">Your full name</label><input id="rsvpName" name="name" maxlength="100" autocomplete="name" required placeholder="Your name"></div>
+          <div><label for="rsvpEmail">Email address</label><input id="rsvpEmail" name="email" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com"></div>
+          <div><label for="rsvpPhone">Phone number (optional)</label><input id="rsvpPhone" name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="Your phone number"></div>
+          <div><label for="rsvpAttendance">Will you attend?</label><select id="rsvpAttendance" name="attendance" required><option value="" selected disabled>Choose your response</option><option value="yes">Joyfully accepts</option><option value="no">Regretfully declines</option></select></div>
+          <div id="rsvpEventWrap"><label for="rsvpEvent">Which part will you attend?</label><select id="rsvpEvent" name="event_choice"><option value="both">Ceremony and reception</option><option value="ceremony">Ceremony only</option><option value="reception">Reception only</option></select></div>
+          <div id="rsvpGuestsWrap"><label for="rsvpGuests">Total number attending (including you)</label><select id="rsvpGuests" name="guest_count"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+        </div>
+        <label class="rsvp-consent"><input type="checkbox" id="rsvpConsent" required> I agree that my RSVP details may be used by the couple to plan the wedding.</label>
+        <button class="primary-button" type="submit">SEND MY RSVP ✦</button>
+        <p class="gallery-upload-status" id="rsvpStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="rsvp-contacts-section section" id="rsvp-contacts">
+      <div class="section-heading">
+        <p class="eyebrow">WE ARE HERE TO HELP</p>
+        <h2>RSVP Contacts</h2>
+        <p class="programme-intro">Have a question about your invitation or attendance? Contact our RSVP coordinators directly.</p>
+      </div>
+      <div class="rsvp-contacts-grid">
+        <article class="rsvp-contact-card">
+          <div class="rsvp-contact-icon" aria-hidden="true">✦</div>
+          <p class="rsvp-contact-role">RSVP COORDINATOR</p>
+          <h3>Mr Samson Beza</h3>
+          <p class="rsvp-contact-number">0994 473 623</p>
+          <div class="rsvp-contact-actions">
+            <a class="rsvp-whatsapp-button" href="https://wa.me/265994473623" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Mr Samson Beza"> <span aria-hidden="true">◉</span> WHATSAPP</a>
+            <a class="rsvp-call-button" href="tel:+265994473623" aria-label="Call Mr Samson Beza"> <span aria-hidden="true">☎</span> CALL NOW</a>
+          </div>
+        </article>
+        <article class="rsvp-contact-card">
+          <div class="rsvp-contact-icon" aria-hidden="true">✦</div>
+          <p class="rsvp-contact-role">RSVP COORDINATOR</p>
+          <h3>Mr Rex Chalumbwa</h3>
+          <p class="rsvp-contact-number">0995 553 952</p>
+          <div class="rsvp-contact-actions">
+            <a class="rsvp-whatsapp-button" href="https://wa.me/265995553952" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Mr Rex Chalumbwa"> <span aria-hidden="true">◉</span> WHATSAPP</a>
+            <a class="rsvp-call-button" href="tel:+265995553952" aria-label="Call Mr Rex Chalumbwa"> <span aria-hidden="true">☎</span> CALL NOW</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="memories-section section" id="guestbook">
+      <div class="section-heading">
+        <p class="eyebrow">LEAVE A LITTLE LOVE</p>
+        <h2>Guestbook &amp; memories</h2>
+        <p class="programme-intro">Share a blessing or a favourite snapshot for Louis and Faith.</p>
+      </div>
+      <div class="memory-grid">
+        <form class="guestbook-form" id="guestbookForm">
+          <label for="guestName">Your name</label>
+          <input id="guestName" name="guestName" maxlength="70" placeholder="e.g. Mary Banda" required>
+          <label for="guestMessage">Your wishes</label>
+          <textarea id="guestMessage" name="guestMessage" rows="4" maxlength="500" placeholder="Write a heartfelt message..." required></textarea>
+          <button class="primary-button" type="submit">SEND YOUR WISHES ✦</button>
+          <p class="gallery-upload-status" id="guestbookStatus" role="status" aria-live="polite"></p>
+        </form>
+        <div class="guestbook-wall">
+          <div class="wall-heading"><span>✧</span> WISHES FOR THE COUPLE <span>✧</span></div>
+          <div id="guestMessages" class="guest-messages"><p class="empty-wall">Be the first to leave a blessing.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="upload-section section" id="guest-photos">
+      <div class="section-heading">
+        <p class="eyebrow">THROUGH YOUR LENS</p>
+        <h2>Share your moments</h2>
+        <p class="programme-intro">Share your favourite wedding memories. Photos you upload will be saved online and appear here for everyone to enjoy.</p>
+      </div>
+      <label class="upload-drop" for="guestPhotoInput">
+        <span class="upload-icon">＋</span>
+        <strong>ADD YOUR WEDDING PHOTOS</strong>
+        <small>JPG, PNG or WEBP · Up to 10 MB per photo · Select multiple images</small>
+        <input id="guestPhotoInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+      </label>
+      <p class="gallery-upload-status" id="galleryUploadStatus" role="status" aria-live="polite">Choose your photos, then select Upload Photos to share them with everyone.</p>
+      <div class="upload-preview" id="uploadPreview" aria-live="polite"></div>
+      <button class="upload-photos-button" id="uploadPhotosButton" type="button" hidden disabled>UPLOAD PHOTOS</button>
+      <div class="shared-gallery-heading"><span>✧</span> SHARED WEDDING GALLERY <span>✧</span></div>
+      <div class="shared-gallery" id="sharedGallery" aria-live="polite"><p class="empty-wall">Loading wedding memories…</p></div>
+      <p class="local-note">By uploading, you agree that your photo will be visible to anyone who can access this wedding website.</p>
+    </section>
+
+    <section class="closing section">
+      <div class="ornament"><span></span> ✦ <span></span></div>
+      <p class="eyebrow">YOUR PRESENCE IS OUR PRESENT</p>
+      <h2>We can't wait<br><em>to celebrate with you.</em></h2>
+      <p>With love, Louis &amp; Faith</p>
+      <button class="share-button" id="shareButton">SHARE THIS INVITATION</button>
+      <button class="celebrate-button" id="celebrateButton">SEND THE COUPLE SOME SPARKLE ✦</button>
+    </section>
+  </main>
+
+  <footer>
+    <a class="admin-entry" href="admin.html">PRIVATE RSVP DASHBOARD</a>
+    <div class="footer-monogram">L <span>&amp;</span> F</div>
+    <p>MADE WITH LOVE · 28 DECEMBER 2026</p>
+  </footer>
+  <script>
+    (() => {
+      const toggle = document.getElementById('navMenuToggle');
+      const links = document.getElementById('mainNavLinks');
+      if (!toggle || !links) return;
+      toggle.addEventListener('click', () => {
+        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
+        links.classList.toggle('is-open', !isOpen);
+      });
+      const closeMenu = () => {
+        links.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open navigation menu');
+      };
+      links.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+      document.addEventListener('click', event => {
+        if (!links.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          closeMenu();
+          toggle.focus();
+        }
+      });
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

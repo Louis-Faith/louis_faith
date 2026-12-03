@@ -1,0 +1,6 @@
+CINEMATIC WELCOME UPDATE
+- Full-screen couple photograph welcome using images/photo3.jpg.
+- Deep emerald cinematic overlay with champagne-gold details.
+- Animated title reveal, subtle scroll cue, and responsive mobile layout.
+- Enter button opens the existing invitation and attempts to start the soundtrack after the visitor's click.
+- Existing site sections, gallery, countdown, video placeholder, guestbook, photo upload, and Supabase integration are preserved.

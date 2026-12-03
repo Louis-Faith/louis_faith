@@ -1,0 +1,7 @@
+BUTTON MOTION UPDATE
+- Ceremony (officiation) and reception direction buttons now lift and gently enlarge on hover.
+- Their arrow glides diagonally, with a subtle champagne shimmer across the button.
+- Event cards lift gently when hovered.
+- Focus-visible styling supports keyboard navigation.
+- Reduced-motion preferences are respected.
+- All existing links and website functionality are unchanged.
