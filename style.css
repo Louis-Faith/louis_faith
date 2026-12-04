@@ -1523,3 +1523,35 @@ footer p{color:#EAF5FC!important}
 @media (prefers-reduced-motion: reduce) {
   .hero-background-slide { transition: none; }
 }
+
+
+/* Mobile dropdown visibility fix: keep the existing menu design, but place it
+   fully above the landing content so every navigation label is unobstructed. */
+@media (max-width: 900px) {
+  .hero .nav {
+    position: relative !important;
+    z-index: 10000 !important;
+  }
+  .hero .nav-links,
+  .hero .nav-links.is-open {
+    z-index: 10001 !important;
+    background: #173B56 !important;
+    background-color: #173B56 !important;
+    background-image: none !important;
+    opacity: 1 !important;
+    isolation: isolate;
+    max-height: calc(100vh - 145px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .hero .nav-links a {
+    position: relative;
+    z-index: 1;
+    color: #FFFDF4 !important;
+    text-shadow: none !important;
+  }
+  .hero .hero-content {
+    position: relative;
+    z-index: 1 !important;
+  }
+}
