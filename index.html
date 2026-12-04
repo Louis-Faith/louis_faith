@@ -14,11 +14,12 @@
 <body>
   <button class="music-toggle" id="musicToggle" aria-label="Play background music" title="Play background music"><span class="music-note">♫</span><span class="music-label">PLAY MUSIC</span></button>
   <audio id="weddingMusic" preload="none">
-    <source src="audio/original-wedding-instrumental.mp3" type="audio/wav">
+    <source src="audio/original-wedding-instrumental.wav" type="audio/wav">
   </audio>
   <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
   <div class="top-line"></div>
   <header class="hero" id="home">
+    <div class="hero-photo-slideshow" aria-hidden="true"><div class="hero-photo-slide is-visible"></div><div class="hero-photo-slide"></div></div>
     <nav class="nav" aria-label="Main navigation">
       <a class="brand" href="#home" aria-label="Louis and Faith home">L <span>&amp;</span> F</a>
       <span class="nav-note">A CELEBRATION OF LOVE</span>
@@ -304,5 +305,39 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <script src="script.js"></script>
+<script>
+(function () {
+  const slides = document.querySelectorAll('.hero-photo-slide');
+  if (slides.length !== 2) return;
+
+  const overlay = 'linear-gradient(180deg,rgba(20,55,80,.76),rgba(28,74,105,.56) 48%,rgba(17,48,72,.82))';
+  const photos = [
+    'images/photo3.jpg',
+    'images/ALP_4404-Edit.jpg',
+    'images/ALP_4389-Edit.jpg',
+    'images/ALP_4421-Edit.jpg'
+  ];
+
+  photos.forEach(function (src) {
+    const image = new Image();
+    image.src = src;
+  });
+
+  let current = 0;
+  let visible = 0;
+  slides[0].style.backgroundImage = overlay + ',url("' + photos[0] + '")';
+  slides[1].style.backgroundImage = overlay + ',url("' + photos[1] + '")';
+
+  window.setInterval(function () {
+    current = (current + 1) % photos.length;
+    const next = 1 - visible;
+    slides[next].style.backgroundImage = overlay + ',url("' + photos[current] + '")';
+    slides[next].classList.add('is-visible');
+    slides[visible].classList.remove('is-visible');
+    visible = next;
+  }, 3000);
+})();
+</script>
+
 </body>
 </html>
