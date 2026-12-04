@@ -1492,3 +1492,34 @@ footer p{color:#EAF5FC!important}
   .shared-gallery .guest-photo-card,.photo-like-button{animation:none!important;transition:none!important}
   .photo-heart-burst{display:none}
 }
+
+
+/* Landing background photo rotation only. Existing navigation/dropdown styles are untouched. */
+.hero { isolation: isolate; }
+.hero-background-slideshow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-background-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background-position: center 34%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transition: opacity 900ms ease-in-out;
+}
+.hero-background-slide.is-visible { opacity: 1; }
+.hero > :not(.hero-background-slideshow) {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 650px) {
+  .hero-background-slide { background-position: center 30%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-background-slide { transition: none; }
+}
