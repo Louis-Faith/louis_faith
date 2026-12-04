@@ -102,22 +102,7 @@ document.getElementById("shareButton").addEventListener("click", async () => {
 });
 
 
-// Open the invitation only after a visitor chooses to enter.
-const invitationGate = document.getElementById("invitationGate");
-document.getElementById("openInvitation").addEventListener("click", async () => {
-  invitationGate.classList.add("is-open");
-  document.body.classList.remove("gate-active");
-  // The visitor's click is an explicit gesture, so browsers may allow the soundtrack to begin.
-  try {
-    await weddingMusic.play();
-    musicToggle.classList.add("is-playing");
-    musicToggle.querySelector(".music-label").textContent = "PAUSE MUSIC";
-    musicToggle.setAttribute("aria-label", "Pause background music");
-  } catch (err) {
-    // If autoplay is blocked, the visible music control remains available.
-  }
-  window.setTimeout(() => invitationGate.remove(), 1300);
-});
+// The website opens directly on the main wedding landing page.
 
 // Background music starts only after an explicit visitor action (browser policy).
 const weddingMusic = document.getElementById("weddingMusic");
