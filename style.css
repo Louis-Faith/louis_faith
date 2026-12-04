@@ -1489,3 +1489,18 @@ footer p{color:#EAF5FC!important}
   .shared-gallery .guest-photo-card,.photo-like-button{animation:none!important;transition:none!important}
   .photo-heart-burst{display:none}
 }
+
+
+/* Mobile countdown colour and image consistency fix — keep the navy floral film look */
+@media (max-width: 560px) {
+  .cinematic-countdown {
+    background-color: #061a31 !important;
+    background-image:
+      linear-gradient(90deg, rgba(5,17,32,.62), rgba(8,24,43,.38) 50%, rgba(5,17,32,.55)),
+      linear-gradient(0deg, rgba(4,15,29,.58), rgba(4,15,29,.06) 48%, rgba(4,15,29,.24)),
+      url("images/cinematic-countdown.webp") !important;
+    background-size: cover !important;
+    background-position: 30% center !important;
+    background-repeat: no-repeat !important;
+  }
+}
