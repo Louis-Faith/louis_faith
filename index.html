@@ -26,7 +26,7 @@
   </div>
   <button class="music-toggle" id="musicToggle" aria-label="Play background music" title="Play background music"><span class="music-note">♫</span><span class="music-label">PLAY MUSIC</span></button>
   <audio id="weddingMusic" preload="none">
-    <source src="audio/original-wedding-instrumental.mp3" type="audio/wav">
+    <source src="audio/original-wedding-instrumental.wav" type="audio/wav">
   </audio>
   <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
   <div class="top-line"></div>
@@ -107,15 +107,32 @@
       </div>
     </section>
 
-    <section class="countdown-section">
-      <p class="eyebrow">COUNTING DOWN TO FOREVER</p>
-      <h2>Until we say “I do”</h2>
-      <div class="countdown" id="countdown">
-        <div><strong id="days">--</strong><span>DAYS</span></div>
-        <div><strong id="hours">--</strong><span>HOURS</span></div>
-        <div><strong id="minutes">--</strong><span>MINUTES</span></div>
-        <div><strong id="seconds">--</strong><span>SECONDS</span></div>
+    <section class="countdown-section cinematic-countdown" id="wedding-countdown" aria-label="Countdown to the wedding">
+      <div class="countdown-film-grain" aria-hidden="true"></div>
+      <div class="countdown-petals" aria-hidden="true">
+        <span>✧</span><span>❀</span><span>✦</span><span>❀</span><span>✧</span><span>✦</span>
       </div>
+      <div class="countdown-cinema-content">
+        <p class="countdown-kicker"><span></span> THE COUNTDOWN TO FOREVER <span></span></p>
+        <p class="countdown-film-label">A LOVE STORY BY LOUIS &amp; FAITH · 28 DECEMBER 2026</p>
+        <h2 class="countdown-main-title">Our forever<br><em>begins in...</em></h2>
+        <div class="countdown" id="countdown" role="timer" aria-live="off" aria-label="Time remaining until the wedding">
+          <div class="countdown-unit"><strong id="days">--</strong><span>DAYS</span></div>
+          <i class="countdown-separator" aria-hidden="true">:</i>
+          <div class="countdown-unit"><strong id="hours">--</strong><span>HOURS</span></div>
+          <i class="countdown-separator" aria-hidden="true">:</i>
+          <div class="countdown-unit"><strong id="minutes">--</strong><span>MINUTES</span></div>
+          <i class="countdown-separator" aria-hidden="true">:</i>
+          <div class="countdown-unit"><strong id="seconds">--</strong><span>SECONDS</span></div>
+        </div>
+        <div class="countdown-date-lockup">
+          <span class="countdown-date-line"></span>
+          <span>MONDAY · 28 DECEMBER · 2026</span>
+          <span class="countdown-date-line"></span>
+        </div>
+        <p class="countdown-footnote">One beautiful day. A lifetime of love.</p>
+      </div>
+      <div class="countdown-bottom-mark">L <span>♥</span> F</div>
     </section>
 
     <section class="details section" id="details">

@@ -53,3 +53,9 @@ If the website is already hosted, replace the old website files with these updat
 - Guests select photos first and then click **UPLOAD PHOTOS**. Until you add your own Supabase URL and publishable key, the page displays a setup reminder and does not upload; selected previews remain visible so the guest can retry after the site is configured.
 - Anonymous public uploads can be abused by anyone who obtains the link. The package enforces image MIME types and a 10 MB bucket limit, and public visitors cannot delete or replace files. Monitor Supabase Storage usage. For stronger spam/abuse protection, add CAPTCHA and a server-side rate-limited upload function before widely distributing the link.
 - Supabase quotas and pricing may change; check the current limits shown in your project dashboard.
+
+
+## Photo likes (new)
+After deploying this website update, run the complete updated `supabase-setup.sql` in the Supabase SQL Editor. It creates the `wedding_photo_likes` table and its public guest policies. Without this database step, the photo wall and uploads still work, but the like buttons will display a setup notice instead of saving likes.
+
+New guest uploads are checked every 12 seconds while the page is visible, so they appear automatically without a manual refresh. Likes are also refreshed on that interval so other guests' reactions become visible.

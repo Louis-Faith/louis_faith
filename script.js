@@ -3,25 +3,65 @@ const weddingDate = new Date("2026-12-28T08:00:00+02:00");
 const pad = value => String(value).padStart(2, "0");
 
 function updateCountdown() {
-  const now = new Date();
-  let diff = weddingDate - now;
+  const countdown = document.getElementById("countdown");
+  if (!countdown) return;
+  let diff = weddingDate - new Date();
+
   if (diff <= 0) {
-    document.getElementById("countdown").innerHTML = '<p class="eyebrow">TODAY WE CELEBRATE LOVE</p>';
+    const title = document.querySelector(".countdown-main-title");
+    const kicker = document.querySelector(".countdown-kicker");
+    if (title) title.innerHTML = 'Today, our<br><em>forever begins.</em>';
+    if (kicker) kicker.innerHTML = '<span></span> THE DAY WE HAVE DREAMED OF <span></span>';
+    countdown.innerHTML = '<p class="countdown-live-message">LOUIS &amp; FAITH · TODAY WE SAY “I DO”</p>';
+    const footnote = document.querySelector(".countdown-footnote");
+    if (footnote) footnote.textContent = "The beginning of always.";
     return;
   }
+
   const days = Math.floor(diff / 86400000);
   diff %= 86400000;
   const hours = Math.floor(diff / 3600000);
   diff %= 3600000;
   const minutes = Math.floor(diff / 60000);
   const seconds = Math.floor((diff % 60000) / 1000);
-  document.getElementById("days").textContent = days;
-  document.getElementById("hours").textContent = pad(hours);
-  document.getElementById("minutes").textContent = pad(minutes);
-  document.getElementById("seconds").textContent = pad(seconds);
+
+  const values = {
+    days: String(days),
+    hours: pad(hours),
+    minutes: pad(minutes),
+    seconds: pad(seconds)
+  };
+  Object.entries(values).forEach(([id, value]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (el.textContent !== value) {
+      el.textContent = value;
+      if (id === "seconds") {
+        el.classList.remove("countdown-tick");
+        void el.offsetWidth;
+        el.classList.add("countdown-tick");
+      }
+    }
+  });
 }
 updateCountdown();
 setInterval(updateCountdown, 1000);
+
+// Reveal the cinematic countdown gently as it enters the viewport.
+const countdownSection = document.querySelector(".cinematic-countdown");
+if (countdownSection && "IntersectionObserver" in window) {
+  const countdownObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        countdownSection.classList.add("countdown-is-visible");
+        countdownObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.18 });
+  countdownObserver.observe(countdownSection);
+} else if (countdownSection) {
+  countdownSection.classList.add("countdown-is-visible");
+}
 
 // Slideshow: automatically advances every 5 seconds; arrows and dots also work.
 const slides = [...document.querySelectorAll(".slide")];
@@ -360,9 +400,7 @@ guestbookForm.addEventListener("submit", async event => {
 loadSharedGuestMessages();
 window.setInterval(loadSharedGuestMessages, 30000);
 
-// Shared wedding photo gallery powered by Supabase Storage.
-// Guests choose photos first, review the previews, then explicitly upload them.
-// Only the project's publishable/anon key belongs in this public website.
+// Shared wedding photo gallery with animated Polaroids, live refresh and guest likes.
 const guestPhotoInput = document.getElementById("guestPhotoInput");
 const uploadPreview = document.getElementById("uploadPreview");
 const uploadPhotosButton = document.getElementById("uploadPhotosButton");
@@ -371,15 +409,19 @@ const galleryUploadStatus = document.getElementById("galleryUploadStatus");
 const galleryBucket = "wedding-gallery";
 const maxPhotoBytes = 10 * 1024 * 1024;
 const allowedPhotoTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+const PHOTO_LIKES_TABLE = "wedding_photo_likes";
 let weddingSupabase = null;
 let pendingGuestPhotos = [];
 let uploadInProgress = false;
+let lastPhotoNames = "";
+let galleryLikes = [];
+let likesTableReady = false;
+let galleryRealtimeChannel = null;
 
 function setGalleryStatus(message, state = "info") {
   galleryUploadStatus.textContent = message;
   galleryUploadStatus.dataset.state = state;
 }
-
 function getSupabaseClient() {
   const config = window.WEDDING_SUPABASE_CONFIG || {};
   if (!config.url || !config.anonKey || config.url.includes("YOUR-PROJECT") || config.anonKey.includes("YOUR-SUPABASE")) return null;
@@ -387,14 +429,21 @@ function getSupabaseClient() {
   if (!weddingSupabase) weddingSupabase = window.supabase.createClient(config.url, config.anonKey);
   return weddingSupabase;
 }
-
+function getGuestLikeId() {
+  const key = "louis-faith-gallery-visitor-v1";
+  let id = localStorage.getItem(key);
+  if (!id) {
+    id = window.crypto?.randomUUID ? window.crypto.randomUUID() : `guest-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    localStorage.setItem(key, id);
+  }
+  return id;
+}
 function updateUploadButton() {
   const hasPhotos = pendingGuestPhotos.length > 0;
   uploadPhotosButton.hidden = !hasPhotos;
   uploadPhotosButton.disabled = !hasPhotos || uploadInProgress;
   uploadPhotosButton.textContent = uploadInProgress ? "UPLOADING PHOTOS…" : `UPLOAD ${pendingGuestPhotos.length || ""} ${pendingGuestPhotos.length === 1 ? "PHOTO" : "PHOTOS"}`.trim();
 }
-
 function renderUploadPreviews() {
   uploadPreview.replaceChildren();
   pendingGuestPhotos.forEach(file => {
@@ -410,8 +459,6 @@ function renderUploadPreviews() {
   });
   updateUploadButton();
 }
-
-// Compress large camera photos in the browser before sending them to Supabase.
 async function optimizeGuestPhoto(file) {
   if (!["image/jpeg", "image/webp"].includes(file.type) || file.size < 700 * 1024) return file;
   if (!("createImageBitmap" in window)) return file;
@@ -424,8 +471,7 @@ async function optimizeGuestPhoto(file) {
     const canvas = document.createElement("canvas");
     canvas.width = Math.max(1, Math.round(bitmap.width * scale));
     canvas.height = Math.max(1, Math.round(bitmap.height * scale));
-    const context = canvas.getContext("2d", { alpha: false });
-    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    canvas.getContext("2d", { alpha: false }).drawImage(bitmap, 0, 0, canvas.width, canvas.height);
     const optimized = await new Promise(resolve => canvas.toBlob(resolve, "image/webp", 0.82));
     if (!optimized || optimized.size >= file.size) return file;
     const stem = file.name.replace(/\.[^.]+$/, "");
@@ -433,22 +479,83 @@ async function optimizeGuestPhoto(file) {
   } catch (error) {
     console.warn("Photo optimization skipped; uploading the original.", error);
     return file;
-  } finally {
-    bitmap?.close?.();
-  }
+  } finally { bitmap?.close?.(); }
 }
-
+function launchFloatingHearts(anchor) {
+  const rect = anchor.getBoundingClientRect();
+  const layer = document.createElement("span");
+  layer.className = "photo-heart-burst";
+  layer.setAttribute("aria-hidden", "true");
+  layer.style.left = `${rect.left + rect.width / 2 + window.scrollX}px`;
+  layer.style.top = `${rect.top + window.scrollY}px`;
+  ["♥", "♡", "♥", "❤", "♡", "♥"].forEach((symbol, index) => {
+    const heart = document.createElement("i");
+    heart.textContent = symbol;
+    heart.style.setProperty("--heart-x", `${(index - 2.5) * 24 + (Math.random() - .5) * 16}px`);
+    heart.style.setProperty("--heart-delay", `${index * 65}ms`);
+    layer.appendChild(heart);
+  });
+  document.body.appendChild(layer);
+  window.setTimeout(() => layer.remove(), 1500);
+}
+function renderLikeState(button, photoPath) {
+  const count = galleryLikes.filter(row => row.photo_path === photoPath).length;
+  const liked = galleryLikes.some(row => row.photo_path === photoPath && row.visitor_id === getGuestLikeId());
+  button.classList.toggle("is-liked", liked);
+  button.setAttribute("aria-pressed", String(liked));
+  button.setAttribute("aria-label", `${liked ? "Unlike" : "Like"} this photo; ${count} ${count === 1 ? "like" : "likes"}`);
+  button.innerHTML = `<span aria-hidden="true">${liked ? "♥" : "♡"}</span><b>${count}</b>`;
+}
+async function loadGalleryLikes(client) {
+  const { data, error } = await client.from(PHOTO_LIKES_TABLE).select("photo_path, visitor_id");
+  if (error) {
+    likesTableReady = false;
+    console.warn("Photo likes are not set up yet. Run the new SQL migration in supabase-setup.sql.", error);
+    return;
+  }
+  likesTableReady = true;
+  galleryLikes = data || [];
+  sharedGallery.querySelectorAll(".photo-like-button").forEach(button => renderLikeState(button, button.dataset.photoPath));
+}
+async function togglePhotoLike(button) {
+  if (!likesTableReady) {
+    setGalleryStatus("Photo likes need one quick database update. Run the latest supabase-setup.sql in your Supabase SQL Editor.", "warning");
+    return;
+  }
+  const client = getSupabaseClient();
+  const photoPath = button.dataset.photoPath;
+  const visitorId = getGuestLikeId();
+  const existing = galleryLikes.find(row => row.photo_path === photoPath && row.visitor_id === visitorId);
+  button.disabled = true;
+  try {
+    if (existing) {
+      const { error } = await client.from(PHOTO_LIKES_TABLE).delete().eq("photo_path", photoPath).eq("visitor_id", visitorId);
+      if (error) throw error;
+      galleryLikes = galleryLikes.filter(row => !(row.photo_path === photoPath && row.visitor_id === visitorId));
+    } else {
+      const { data, error } = await client.from(PHOTO_LIKES_TABLE).insert({ photo_path: photoPath, visitor_id: visitorId }).select("photo_path, visitor_id").single();
+      if (error) {
+        if (error.code === "23505") return;
+        throw error;
+      }
+      galleryLikes.push(data || { photo_path: photoPath, visitor_id: visitorId });
+      launchFloatingHearts(button);
+    }
+    renderLikeState(button, photoPath);
+  } catch (error) {
+    console.error("Could not update photo like:", error);
+    setGalleryStatus("We couldn't save that like. Please try again.", "error");
+  } finally { button.disabled = false; }
+}
 function makePhotoCard(url, name, index = 0) {
   const figure = document.createElement("figure");
   figure.className = "guest-photo-card photo-reveal";
   figure.style.setProperty("--photo-index", index % 12);
-  // Restart the entrance animation whenever a gallery card is rendered.
-  figure.style.animation = "none";
-  void figure.offsetWidth;
-  figure.style.animation = "";
+  figure.style.setProperty("--polaroid-tilt", `${(index % 2 ? 1 : -1) * (1.1 + (index % 3) * .35)}deg`);
   const link = document.createElement("a");
   const img = document.createElement("img");
   const caption = document.createElement("figcaption");
+  const photoPath = `uploads/${name}`;
   link.href = url;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
@@ -456,51 +563,78 @@ function makePhotoCard(url, name, index = 0) {
   img.alt = "A shared wedding memory";
   img.loading = "lazy";
   img.decoding = "async";
-  caption.textContent = name || "A wedding memory";
+  caption.textContent = "A little piece of forever";
   link.appendChild(img);
-  figure.append(link, caption);
+  const footer = document.createElement("div");
+  footer.className = "polaroid-footer";
+  const note = document.createElement("span");
+  note.textContent = name ? "A wedding memory" : "Louis & Faith";
+  const like = document.createElement("button");
+  like.type = "button";
+  like.className = "photo-like-button";
+  like.dataset.photoPath = photoPath;
+  like.addEventListener("click", () => togglePhotoLike(like));
+  renderLikeState(like, photoPath);
+  footer.append(note, like);
+  figure.append(link, caption, footer);
   return figure;
 }
-
-async function loadSharedWeddingPhotos() {
+async function loadSharedWeddingPhotos({ quiet = false } = {}) {
   const client = getSupabaseClient();
   if (!client) {
-    sharedGallery.replaceChildren();
-    const message = document.createElement("p");
-    message.className = "empty-wall";
-    message.textContent = "The shared gallery is ready to connect. Add your Supabase project details in supabase-config.js.";
-    sharedGallery.appendChild(message);
-    setGalleryStatus("Storage setup required: add your Supabase URL and publishable key before guests can publish photos.", "warning");
+    if (!quiet) {
+      sharedGallery.replaceChildren();
+      const message = document.createElement("p");
+      message.className = "empty-wall";
+      message.textContent = "The shared gallery is ready to connect. Add your Supabase project details in supabase-config.js.";
+      sharedGallery.appendChild(message);
+      setGalleryStatus("Storage setup required: add your Supabase URL and publishable key before guests can publish photos.", "warning");
+    }
     return;
   }
   const { data, error } = await client.storage.from(galleryBucket).list("uploads", {
     limit: 200, offset: 0, sortBy: { column: "created_at", order: "desc" }
   });
   if (error) {
-    sharedGallery.replaceChildren();
-    const message = document.createElement("p");
-    message.className = "empty-wall";
-    message.textContent = "We couldn't load the shared gallery. Please check the Supabase setup and try again.";
-    sharedGallery.appendChild(message);
-    setGalleryStatus(`Gallery could not load: ${error.message}. Check that supabase-setup.sql has been run.`, "error");
+    if (!quiet) {
+      sharedGallery.replaceChildren();
+      const message = document.createElement("p");
+      message.className = "empty-wall";
+      message.textContent = "We couldn't load the shared gallery. Please check the Supabase setup and try again.";
+      sharedGallery.appendChild(message);
+      setGalleryStatus(`Gallery could not load: ${error.message}. Check that supabase-setup.sql has been run.`, "error");
+    }
     return;
   }
-  sharedGallery.replaceChildren();
   const photos = (data || []).filter(item => item.name && !item.name.startsWith("."));
-  if (!photos.length) {
-    const message = document.createElement("p");
-    message.className = "empty-wall";
-    message.textContent = "No guest photos yet. Be the first to share a wedding memory!";
-    sharedGallery.appendChild(message);
-  } else {
-    photos.forEach((item, index) => {
-      const { data: publicData } = client.storage.from(galleryBucket).getPublicUrl(`uploads/${item.name}`);
-      sharedGallery.appendChild(makePhotoCard(publicData.publicUrl, item.name, index));
-    });
+  const signature = photos.map(item => item.name).join("|");
+  if (signature !== lastPhotoNames) {
+    lastPhotoNames = signature;
+    sharedGallery.replaceChildren();
+    if (!photos.length) {
+      const message = document.createElement("p");
+      message.className = "empty-wall";
+      message.textContent = "No guest photos yet. Be the first to share a wedding memory!";
+      sharedGallery.appendChild(message);
+    } else {
+      photos.forEach((item, index) => {
+        const { data: publicData } = client.storage.from(galleryBucket).getPublicUrl(`uploads/${item.name}`);
+        sharedGallery.appendChild(makePhotoCard(publicData.publicUrl, item.name, index));
+      });
+    }
+    await loadGalleryLikes(client);
+    if (photos.length && !quiet) {
+      const newest = sharedGallery.querySelector(".guest-photo-card");
+      if (newest) {
+        newest.classList.add("is-new-memory");
+        window.setTimeout(() => newest.classList.remove("is-new-memory"), 3200);
+      }
+    }
   }
-  setGalleryStatus(`${photos.length} shared ${photos.length === 1 ? "photo" : "photos"} in the wedding gallery. New uploads appear here automatically.`, "success");
+  // Refresh counts so likes from other guests appear on this device too.
+  await loadGalleryLikes(client);
+  if (!quiet) setGalleryStatus(`${photos.length} shared ${photos.length === 1 ? "photo" : "photos"} · New uploads appear automatically.`, "success");
 }
-
 guestPhotoInput.addEventListener("change", () => {
   const files = [...guestPhotoInput.files];
   if (!files.length) return;
@@ -516,22 +650,17 @@ guestPhotoInput.addEventListener("change", () => {
     return true;
   });
   if (validFiles.length) {
-    // Keep earlier selections if the guest opens the picker again.
     const existing = new Set(pendingGuestPhotos.map(file => `${file.name}:${file.size}:${file.lastModified}`));
     validFiles.forEach(file => {
       const key = `${file.name}:${file.size}:${file.lastModified}`;
       if (!existing.has(key)) pendingGuestPhotos.push(file);
     });
     renderUploadPreviews();
-    if (!getSupabaseClient()) {
-      setGalleryStatus(`${pendingGuestPhotos.length} photo(s) selected. The site administrator must connect Supabase before these can be saved online.`, "warning");
-    } else {
-      setGalleryStatus(`${pendingGuestPhotos.length} photo(s) ready. Select Upload Photos when you're happy with your selection.`, "info");
-    }
+    if (!getSupabaseClient()) setGalleryStatus(`${pendingGuestPhotos.length} photo(s) selected. The site administrator must connect Supabase before these can be saved online.`, "warning");
+    else setGalleryStatus(`${pendingGuestPhotos.length} photo(s) ready. Select Upload Photos when you're happy with your selection.`, "info");
   }
   guestPhotoInput.value = "";
 });
-
 uploadPhotosButton.addEventListener("click", async () => {
   if (uploadInProgress || !pendingGuestPhotos.length) return;
   const client = getSupabaseClient();
@@ -539,26 +668,20 @@ uploadPhotosButton.addEventListener("click", async () => {
     setGalleryStatus("Your photos are selected, but online storage is not connected yet. Add the Supabase URL and publishable key in supabase-config.js, then try again.", "warning");
     return;
   }
-
   uploadInProgress = true;
   updateUploadButton();
   const failedPhotos = [];
-  let uploaded = 0;
-  let completed = 0;
+  let uploaded = 0, completed = 0;
   const total = pendingGuestPhotos.length;
   const photosToUpload = [...pendingGuestPhotos];
   setGalleryStatus(`Preparing ${total} ${total === 1 ? "photo" : "photos"} for faster upload…`, "info");
-
-  // Two concurrent uploads balance speed and reliability on mobile connections.
-  const uploadOne = async (originalFile) => {
+  const uploadOne = async originalFile => {
     try {
       const file = await optimizeGuestPhoto(originalFile);
       const extension = file.type === "image/jpeg" ? "jpg" : file.type === "image/png" ? "png" : file.type === "image/gif" ? "gif" : "webp";
       const uniqueId = window.crypto?.randomUUID ? window.crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
       const safeName = `${Date.now()}-${uniqueId}.${extension}`;
-      const { error } = await client.storage.from(galleryBucket).upload(`uploads/${safeName}`, file, {
-        cacheControl: "3600", contentType: file.type, upsert: false
-      });
+      const { error } = await client.storage.from(galleryBucket).upload(`uploads/${safeName}`, file, { cacheControl: "3600", contentType: file.type, upsert: false });
       if (error) throw error;
       uploaded++;
     } catch (error) {
@@ -569,11 +692,7 @@ uploadPhotosButton.addEventListener("click", async () => {
       setGalleryStatus(`Uploading photos: ${completed} of ${total} processed (${uploaded} saved)…`, "info");
     }
   };
-
-  for (let i = 0; i < photosToUpload.length; i += 2) {
-    await Promise.all(photosToUpload.slice(i, i + 2).map(uploadOne));
-  }
-
+  for (let i = 0; i < photosToUpload.length; i += 2) await Promise.all(photosToUpload.slice(i, i + 2).map(uploadOne));
   pendingGuestPhotos = failedPhotos;
   uploadInProgress = false;
   renderUploadPreviews();
@@ -582,14 +701,15 @@ uploadPhotosButton.addEventListener("click", async () => {
     await loadSharedWeddingPhotos();
     if (failedPhotos.length) setGalleryStatus(`${uploaded} ${uploaded === 1 ? "photo was" : "photos were"} saved. ${failedPhotos.length} photo(s) still need to be uploaded; select Upload Photos to retry.`, "warning");
     else launchCelebration();
-  } else {
-    setGalleryStatus("No photos were uploaded. Check your connection and Supabase Storage policies, then try again.", "error");
-  }
+  } else setGalleryStatus("No photos were uploaded. Check your connection and Supabase Storage policies, then try again.", "error");
 });
-
 loadSharedWeddingPhotos();
-window.setInterval(loadSharedWeddingPhotos, 60000);
-
+window.setInterval(() => {
+  if (document.visibilityState === "visible") loadSharedWeddingPhotos({ quiet: true });
+}, 12000);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") loadSharedWeddingPhotos({ quiet: true });
+});
 // Small, short-lived champagne confetti celebration.
 function launchCelebration() {
   const layer = document.getElementById("confettiLayer");
