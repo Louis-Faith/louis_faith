@@ -1170,10 +1170,7 @@ footer p{color:#EAF5FC!important}
   overflow: hidden;
   text-align: center;
   color: var(--count-ivory) !important;
-  background:
-    linear-gradient(90deg, rgba(5,17,32,.67), rgba(8,24,43,.42) 50%, rgba(5,17,32,.58)),
-    linear-gradient(0deg, rgba(4,15,29,.62), rgba(4,15,29,.08) 48%, rgba(4,15,29,.28)),
-    url("images/cinematic-countdown.webp") center 48% / cover no-repeat !important;
+  background: #071a2d !important;
 }
 .cinematic-countdown::before {
   content: "";
@@ -1181,20 +1178,27 @@ footer p{color:#EAF5FC!important}
   inset: 16px;
   border: 1px solid rgba(255,253,244,.38);
   pointer-events: none;
-  z-index: -1;
+  z-index: 3;
 }
 .cinematic-countdown::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background: radial-gradient(ellipse at center, transparent 10%, rgba(3,13,27,.32) 100%);
+  z-index: 0;
+  background-image:
+    linear-gradient(90deg, rgba(5,17,32,.67), rgba(8,24,43,.42) 50%, rgba(5,17,32,.58)),
+    linear-gradient(0deg, rgba(4,15,29,.62), rgba(4,15,29,.08) 48%, rgba(4,15,29,.28)),
+    radial-gradient(ellipse at center, transparent 10%, rgba(3,13,27,.32) 100%),
+    url("images/cinematic-countdown.webp?v=20261204-2");
+  background-position: center, center, center, center 48%;
+  background-size: cover, cover, cover, cover;
+  background-repeat: no-repeat;
   pointer-events: none;
 }
 .countdown-film-grain {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 1;
   pointer-events: none;
   opacity: .16;
   background-image: radial-gradient(rgba(255,255,255,.65) .55px, transparent .8px);
@@ -1385,7 +1389,6 @@ footer p{color:#EAF5FC!important}
   .cinematic-countdown {
     min-height: 610px;
     padding: 100px 18px 115px;
-    background-position: 48% center !important;
   }
   .cinematic-countdown::before { inset: 10px; }
   .countdown-kicker { font-size: 8px; letter-spacing: .2em; gap: 8px; }
@@ -1488,19 +1491,4 @@ footer p{color:#EAF5FC!important}
 @media(prefers-reduced-motion:reduce){
   .shared-gallery .guest-photo-card,.photo-like-button{animation:none!important;transition:none!important}
   .photo-heart-burst{display:none}
-}
-
-
-/* Mobile countdown colour and image consistency fix — keep the navy floral film look */
-@media (max-width: 560px) {
-  .cinematic-countdown {
-    background-color: #061a31 !important;
-    background-image:
-      linear-gradient(90deg, rgba(5,17,32,.62), rgba(8,24,43,.38) 50%, rgba(5,17,32,.55)),
-      linear-gradient(0deg, rgba(4,15,29,.58), rgba(4,15,29,.06) 48%, rgba(4,15,29,.24)),
-      url("images/cinematic-countdown.webp") !important;
-    background-size: cover !important;
-    background-position: 30% center !important;
-    background-repeat: no-repeat !important;
-  }
 }
