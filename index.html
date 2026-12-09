@@ -269,11 +269,57 @@
     </section>
   </main>
 
-  <footer>
-    <a class="admin-entry" href="admin.html">PRIVATE RSVP DASHBOARD</a>
-    <div class="footer-monogram">L <span>&amp;</span> F</div>
-    <p>MADE WITH LOVE · 28 DECEMBER 2026</p>
-  </footer>
+  <footer class="site-footer" id="siteFooter">
+  <a class="admin-entry" href="admin.html">PRIVATE RSVP DASHBOARD ↗</a>
+  <div class="footer-monogram">L<span>&amp;</span>F</div>
+  <p class="footer-wedding-line">THE WEDDING EDITION / MADE WITH LOVE IN MALAWI / 2026</p>
+  <div class="fastnet-promo">
+    <span class="fastnet-kicker">LOVE THIS WEDDING WEBSITE?</span>
+    <p class="fastnet-promise">Your own love story<br><em>deserves a website like this.</em></p>
+    <a class="fastnet-cta" href="https://wa.me/265999403413?text=Hi%20FASTNET%21%20I%27d%20love%20to%20create%20a%20beautiful%20wedding%20website.%20Please%20share%20your%20packages." target="_blank" rel="noopener noreferrer" aria-label="Chat with FASTNET on WhatsApp about creating a wedding website">
+      <span>LET'S CREATE YOURS</span><b aria-hidden="true">↗</b>
+    </a>
+    <p class="fastnet-credit">DESIGNED &amp; DEVELOPED BY <a href="https://wa.me/265999403413?text=Hi%20FASTNET%21%20I%27d%20love%20to%20create%20a%20beautiful%20wedding%20website." target="_blank" rel="noopener noreferrer" aria-label="Contact FASTNET on WhatsApp">FASTNET</a></p>
+  </div>
+</footer>
+<script>
+(() => {
+  const player = document.getElementById('musicToggle');
+  const footer = document.getElementById('siteFooter');
+  if (!player || !footer || !('IntersectionObserver' in window)) return;
+  const mobileView = window.matchMedia('(max-width: 768px)');
+  let footerObserver;
+  const watchFooter = () => {
+    if (footerObserver) footerObserver.disconnect();
+    player.classList.remove('footer-in-view');
+    if (!mobileView.matches) return;
+    footerObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        player.classList.toggle('footer-in-view', entry.isIntersecting);
+      });
+    }, { root: null, threshold: 0, rootMargin: '0px 0px 0px 0px' });
+    footerObserver.observe(footer);
+  };
+  watchFooter();
+  if (mobileView.addEventListener) mobileView.addEventListener('change', watchFooter);
+  else mobileView.addListener(watchFooter);
+})();
+</script>
+  <script>
+    // Keep the floating music control clear of the footer details.
+    (() => {
+      const footer = document.getElementById('siteFooter');
+      const musicControl = document.getElementById('musicToggle');
+      if (!footer || !musicControl || !('IntersectionObserver' in window)) return;
+      const observer = new IntersectionObserver(entries => {
+        const footerVisible = entries.some(entry => entry.isIntersecting);
+        musicControl.classList.toggle('is-hidden-over-footer', footerVisible);
+        musicControl.setAttribute('aria-hidden', String(footerVisible));
+        musicControl.tabIndex = footerVisible ? -1 : 0;
+      }, { threshold: 0.08 });
+      observer.observe(footer);
+    })();
+  </script>
   <script>
     (() => {
       const toggle = document.getElementById('navMenuToggle');

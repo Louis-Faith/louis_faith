@@ -438,6 +438,7 @@ function renderUploadPreviews() {
     img.src = URL.createObjectURL(file);
     img.alt = "Photo selected for upload";
     img.onload = () => URL.revokeObjectURL(img.src);
+    figure.className = "upload-photo-preview photo-reveal";
     caption.textContent = `Ready to upload: ${file.name}`;
     figure.append(img, caption);
     uploadPreview.appendChild(figure);
@@ -532,6 +533,62 @@ async function togglePhotoLike(button) {
     setGalleryStatus("We couldn't save that like. Please try again.", "error");
   } finally { button.disabled = false; }
 }
+// Cinematic full-screen viewer for guest-uploaded wedding memories.
+let weddingPhotoLightbox;
+function openWeddingPhoto(url, alt = "A shared wedding memory") {
+  if (!weddingPhotoLightbox) {
+    weddingPhotoLightbox = document.createElement("div");
+    weddingPhotoLightbox.className = "wedding-photo-lightbox";
+    weddingPhotoLightbox.setAttribute("role", "dialog");
+    weddingPhotoLightbox.setAttribute("aria-modal", "true");
+    weddingPhotoLightbox.setAttribute("aria-label", "Wedding photo viewer");
+    weddingPhotoLightbox.innerHTML = '<button class="lightbox-close" type="button" aria-label="Close photo">×</button><button class="lightbox-prev" type="button" aria-label="Previous photo">‹</button><img alt=""><button class="lightbox-next" type="button" aria-label="Next photo">›</button><p class="lightbox-caption">A little piece of forever</p>';
+    document.body.appendChild(weddingPhotoLightbox);
+    weddingPhotoLightbox.querySelector(".lightbox-close").addEventListener("click", closeWeddingPhoto);
+    weddingPhotoLightbox.addEventListener("click", event => { if (event.target === weddingPhotoLightbox) closeWeddingPhoto(); });
+    weddingPhotoLightbox.querySelector(".lightbox-prev").addEventListener("click", () => stepWeddingPhoto(-1));
+    weddingPhotoLightbox.querySelector(".lightbox-next").addEventListener("click", () => stepWeddingPhoto(1));
+  }
+  const cards = [...document.querySelectorAll(".shared-gallery .guest-photo-card a")];
+  window.weddingLightboxPhotos = cards.map(a => ({ src: a.href, alt: a.querySelector("img")?.alt || "Wedding memory" }));
+  window.weddingLightboxIndex = Math.max(0, window.weddingLightboxPhotos.findIndex(photo => photo.src === url));
+  showWeddingPhoto(url, alt);
+  weddingPhotoLightbox.classList.add("is-open");
+  document.body.classList.add("photo-viewer-open");
+  weddingPhotoLightbox.querySelector(".lightbox-close").focus();
+}
+function showWeddingPhoto(url, alt) {
+  const image = weddingPhotoLightbox.querySelector("img");
+  image.src = url; image.alt = alt;
+}
+function stepWeddingPhoto(direction) {
+  const photos = window.weddingLightboxPhotos || [];
+  if (!photos.length) return;
+  window.weddingLightboxIndex = (window.weddingLightboxIndex + direction + photos.length) % photos.length;
+  const photo = photos[window.weddingLightboxIndex]; showWeddingPhoto(photo.src, photo.alt);
+}
+function closeWeddingPhoto() {
+  if (!weddingPhotoLightbox) return;
+  weddingPhotoLightbox.classList.remove("is-open"); document.body.classList.remove("photo-viewer-open");
+}
+document.addEventListener("keydown", event => {
+  if (!weddingPhotoLightbox?.classList.contains("is-open")) return;
+  if (event.key === "Escape") closeWeddingPhoto();
+  if (event.key === "ArrowLeft") stepWeddingPhoto(-1);
+  if (event.key === "ArrowRight") stepWeddingPhoto(1);
+});
+function addPhotoTilt(card) {
+  if (window.matchMedia("(hover: none), (prefers-reduced-motion: reduce)").matches) return;
+  card.addEventListener("pointermove", event => {
+    const rect = card.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - .5;
+    const y = (event.clientY - rect.top) / rect.height - .5;
+    card.style.setProperty("--tilt-x", `${-y * 5}deg`);
+    card.style.setProperty("--tilt-y", `${x * 5}deg`);
+  });
+  card.addEventListener("pointerleave", () => { card.style.setProperty("--tilt-x", "0deg"); card.style.setProperty("--tilt-y", "0deg"); });
+}
+
 function makePhotoCard(url, name, index = 0) {
   const figure = document.createElement("figure");
   figure.className = "guest-photo-card photo-reveal";
@@ -544,6 +601,7 @@ function makePhotoCard(url, name, index = 0) {
   link.href = url;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
+  link.addEventListener("click", event => { event.preventDefault(); openWeddingPhoto(url, "A shared wedding memory"); });
   img.src = url;
   img.alt = "A shared wedding memory";
   img.loading = "lazy";
@@ -562,6 +620,7 @@ function makePhotoCard(url, name, index = 0) {
   renderLikeState(like, photoPath);
   footer.append(note, like);
   figure.append(link, caption, footer);
+  addPhotoTilt(figure);
   return figure;
 }
 async function loadSharedWeddingPhotos({ quiet = false } = {}) {

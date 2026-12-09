@@ -1555,3 +1555,191 @@ footer p{color:#EAF5FC!important}
     z-index: 1 !important;
   }
 }
+
+/* Fastnet-style cinematic motion for guest-uploaded wedding photos. */
+
+.shared-gallery .guest-photo-card {
+  transform-style:preserve-3d;
+  transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) rotateZ(var(--polaroid-tilt,0deg));
+  transition:transform .55s cubic-bezier(.2,.75,.25,1),box-shadow .55s ease;
+}
+.shared-gallery .guest-photo-card>a img,
+.upload-preview .upload-photo-preview img {
+  animation:cinematicPhotoDrift 14s ease-in-out infinite alternate;
+  transform-origin:center;
+}
+.shared-gallery .guest-photo-card:nth-child(2n) img { animation-duration:17s; animation-direction:alternate-reverse; }
+.shared-gallery .guest-photo-card:nth-child(3n) img { animation-duration:20s; }
+.shared-gallery .guest-photo-card:hover,
+.shared-gallery .guest-photo-card:focus-within {
+  transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateY(-9px) scale(1.035);
+}
+.upload-preview .upload-photo-preview { overflow:hidden; border-radius:8px; box-shadow:0 9px 22px rgba(18,48,78,.13); animation:guestPhotoArrive .7s both; }
+.upload-preview .upload-photo-preview img { display:block; border-radius:5px; }
+@keyframes cinematicPhotoDrift { from { transform:scale(1.02) translate3d(-.5%,0,0); } to { transform:scale(1.13) translate3d(.7%,-.5%,0); } }
+.wedding-photo-lightbox { position:fixed; inset:0; z-index:10050; display:flex; align-items:center; justify-content:center; padding:5vh 5vw; background:rgba(4,17,34,.94); opacity:0; visibility:hidden; transition:opacity .3s ease,visibility .3s ease; }
+.wedding-photo-lightbox.is-open { opacity:1; visibility:visible; }
+.wedding-photo-lightbox>img { max-width:min(88vw,1100px); max-height:82vh; width:auto; height:auto; object-fit:contain; border:8px solid #fff; border-bottom-width:28px; border-radius:3px; box-shadow:0 25px 80px rgba(0,0,0,.45); animation:lightboxPhotoIn .45s cubic-bezier(.2,.8,.2,1) both; }
+.wedding-photo-lightbox button { position:absolute; border:1px solid rgba(255,255,255,.55); border-radius:50%; width:46px; height:46px; color:#fff; background:rgba(255,255,255,.12); font-size:30px; cursor:pointer; }
+.wedding-photo-lightbox button:hover { background:rgba(255,255,255,.28); }
+.wedding-photo-lightbox .lightbox-close { top:22px; right:24px; font-size:32px; }
+.wedding-photo-lightbox .lightbox-prev { left:22px; top:50%; }
+.wedding-photo-lightbox .lightbox-next { right:22px; top:50%; }
+.wedding-photo-lightbox .lightbox-caption { position:absolute; bottom:12px; left:0; right:0; margin:0; color:#fff; text-align:center; font:italic 16px Georgia,serif; letter-spacing:.5px; }
+body.photo-viewer-open { overflow:hidden; }
+@keyframes lightboxPhotoIn { from { opacity:0; transform:scale(.94) translateY(12px); } to { opacity:1; transform:scale(1) translateY(0); } }
+@media(max-width:600px) { .wedding-photo-lightbox { padding:6vh 3vw; } .wedding-photo-lightbox>img { max-width:94vw; max-height:78vh; border-width:5px; border-bottom-width:20px; } .wedding-photo-lightbox .lightbox-prev { left:8px; } .wedding-photo-lightbox .lightbox-next { right:8px; } .wedding-photo-lightbox button { width:38px; height:38px; font-size:25px; } }
+@media(prefers-reduced-motion:reduce) { .shared-gallery .guest-photo-card>a img,.upload-preview .upload-photo-preview img { animation:none!important; } .wedding-photo-lightbox,.wedding-photo-lightbox>img { transition:none!important; animation:none!important; } }
+CSS
+node --check /mnt/data/lfwork/script.js
+cd /mnt/data/lfwork && zip -qr '/mnt/data/louis-faith-cinematic-photo-movements-demo.zip' .
+ls -lh '/mnt/data/louis-faith-cinematic-photo-movements-demo.zip'
+
+
+
+/* FASTNET branded footer */
+.site-footer{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#102F47 0%,#173B56 58%,#245879 100%);color:#FFFDF4;padding:58px 7% 22px;text-align:left}
+.site-footer:before{content:"";position:absolute;inset:14px;border:1px solid rgba(166,216,255,.22);pointer-events:none;z-index:-1}
+.footer-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:34px 45px;align-items:center}
+.footer-brand-lockup{min-width:0}
+.footer-brand-kicker,.footer-enquiry-label{display:block;font:600 9px/1.5 Montserrat,sans-serif;letter-spacing:2.2px;color:#A6D8FF}
+.fastnet-brand{display:inline-block;margin:8px 0 2px;color:#FFFDF4;text-decoration:none;font:600 clamp(43px,7vw,66px)/.95 Montserrat,sans-serif;letter-spacing:-3px;transition:color .25s ease,transform .25s ease}
+.fastnet-brand:hover{color:#A6D8FF;transform:translateY(-2px)}
+.fastnet-brand-dot{color:#A6D8FF}
+.footer-tagline{margin:10px 0 0!important;color:#D7EAF7!important;font:400 12px/1.7 Montserrat,sans-serif!important;letter-spacing:.3px!important}
+.footer-enquiry{justify-self:end}
+.footer-whatsapp{display:flex;align-items:center;gap:13px;margin-top:12px;padding:14px 17px;border:1px solid rgba(166,216,255,.55);background:rgba(255,255,255,.07);color:#FFFDF4;text-decoration:none;transition:background .25s ease,border-color .25s ease,transform .25s ease;min-width:270px}
+.footer-whatsapp:hover{background:rgba(166,216,255,.15);border-color:#A6D8FF;transform:translateY(-2px)}
+.footer-whatsapp-icon{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:#A6D8FF;color:#173B56;font-size:20px}
+.footer-whatsapp span:nth-child(2){font:500 10px/1.5 Montserrat,sans-serif;letter-spacing:.2px}
+.footer-whatsapp strong{display:block;margin-top:3px;color:#A6D8FF;font-size:15px;letter-spacing:1px}
+.footer-arrow{margin-left:auto;color:#A6D8FF;font-size:20px}
+.footer-bottom{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid rgba(166,216,255,.25);padding-top:18px;color:#C5DCEC;font:500 8px/1.6 Montserrat,sans-serif;letter-spacing:1.2px}
+.site-footer .admin-entry{color:#A6D8FF;text-decoration:none;font:600 8px Montserrat,sans-serif;letter-spacing:1px}
+.site-footer .admin-entry:hover{text-decoration:underline}
+.music-toggle{transition:opacity .25s ease,visibility .25s ease,transform .25s ease}
+.music-toggle.is-hidden-over-footer{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(12px)}
+@media(max-width:650px){.site-footer{padding:45px 7% 22px}.site-footer:before{inset:9px}.footer-inner{grid-template-columns:1fr;gap:26px}.footer-enquiry{justify-self:stretch}.footer-whatsapp{min-width:0;width:100%;box-sizing:border-box}.footer-bottom{align-items:flex-start;flex-direction:column;gap:9px;padding-top:15px}.fastnet-brand{font-size:52px}}
+
+
+/* Minimal FASTNET designer credit footer */
+.site-footer{
+  position:relative;z-index:2;text-align:center;
+  padding:25px 16px;background:#173B56;color:#F8F3E9;
+  border-top:1px solid rgba(166,216,255,.35);
+}
+.footer-credit{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap}
+.footer-credit>span{font:500 9px/1.6 Montserrat,sans-serif;letter-spacing:1.6px;color:#D7EAF7}
+.fastnet-credit-link{
+  display:inline-block;color:#A6D8FF;text-decoration:none;
+  font:700 12px/1.6 Montserrat,sans-serif;letter-spacing:1.5px;
+  transition:color .2s ease,transform .2s ease;
+}
+.fastnet-credit-link:hover{color:#FFFDF4;transform:translateY(-1px)}
+@media(max-width:380px){.site-footer{padding:22px 10px}.footer-credit>span{font-size:8px;letter-spacing:1.1px}}
+
+
+/* FASTNET footer promotion — styled to complement the Louis & Faith invitation */
+.site-footer{
+  background:#4B2633;color:#F8F3E9;text-align:center;
+  padding:38px 16px 30px;position:relative;overflow:hidden;
+  border-top:1px solid rgba(216,195,165,.45)
+}
+.site-footer .admin-entry{
+  display:inline-block;color:#D8C3A5;text-decoration:none;
+  margin-bottom:20px;font:500 8px Montserrat,sans-serif;letter-spacing:1.5px
+}
+.site-footer .admin-entry:hover{text-decoration:underline}
+.site-footer .footer-monogram{
+  color:#F8F3E9;font:500 36px/1 "Cormorant Garamond",serif;
+  letter-spacing:-2px
+}
+.site-footer .footer-monogram span{color:#D8C3A5;padding:0 4px}
+.site-footer .footer-wedding-line{
+  color:#D8C3A5;font:500 8px/1.7 Montserrat,sans-serif;
+  letter-spacing:1.5px;margin:12px 0 0
+}
+.fastnet-promo{
+  max-width:620px;margin:45px auto 0;padding:32px 22px 10px;
+  border-top:1px solid rgba(216,195,165,.35);text-align:center
+}
+.fastnet-kicker{
+  display:block;color:#D8C3A5;font:600 9px Montserrat,sans-serif;
+  letter-spacing:2px
+}
+.fastnet-promise{
+  margin:16px 0 22px!important;color:#F8F3E9!important;
+  font:400 clamp(25px,5vw,39px)/1.16 "Cormorant Garamond",serif!important;
+  letter-spacing:-.3px
+}
+.fastnet-promise em{color:#D8C3A5;font-weight:500}
+.fastnet-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:28px;
+  min-height:50px;padding:0 22px;background:#D8C3A5;color:#4B2633;
+  text-decoration:none;font:700 10px Montserrat,sans-serif;letter-spacing:1px;
+  transition:transform .22s ease,background .22s ease,box-shadow .22s ease;
+  box-shadow:0 7px 22px rgba(0,0,0,.18)
+}
+.fastnet-cta b{font-size:17px;font-weight:400;transition:transform .22s ease}
+.fastnet-cta:hover{transform:translateY(-3px);background:#F0E4D0;box-shadow:0 12px 28px rgba(0,0,0,.25)}
+.fastnet-cta:hover b{transform:translate(3px,-3px)}
+.fastnet-credit{
+  margin:25px 0 0!important;color:#D8C3A5!important;
+  font:500 8px/1.7 Montserrat,sans-serif!important;letter-spacing:1.5px
+}
+.fastnet-credit a{
+  color:#F8F3E9;font-weight:700;letter-spacing:2px;text-decoration:none;
+  border-bottom:1px solid #D8C3A5;padding-bottom:3px;transition:color .2s
+}
+.fastnet-credit a:hover,.fastnet-credit a:focus-visible{color:#D8C3A5}
+.fastnet-cta:focus-visible,.fastnet-credit a:focus-visible{
+  outline:2px solid #D8C3A5;outline-offset:4px
+}
+@media(max-width:600px){
+  .site-footer{padding:34px 14px 26px}
+  .fastnet-promo{margin-top:36px;padding:28px 12px 8px}
+  .fastnet-cta{width:min(100%,300px);min-height:52px;justify-content:space-between;padding:0 19px;box-sizing:border-box}
+  .fastnet-promise{font-size:29px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .fastnet-cta,.fastnet-cta b,.fastnet-credit a{transition:none}
+}
+/* Hide the floating music control while the footer is visible on mobile.
+   Playback continues; only the control is tucked away. */
+@media(max-width:768px){
+  .music-toggle{transition:transform .28s ease,opacity .28s ease,visibility .28s ease}
+  .music-toggle.footer-in-view{
+    transform:translateY(calc(100% + 24px))!important;
+    opacity:0!important;visibility:hidden!important;pointer-events:none!important
+  }
+}
+
+
+/* FASTNET promotional footer — blue palette matching the previous page */
+.site-footer{
+  background:#173B56!important;
+  color:#F8F3E9!important;
+  border-top:1px solid rgba(166,216,255,.35)!important;
+}
+.site-footer .admin-entry{color:#A6D8FF!important}
+.site-footer .footer-monogram{color:#F8F3E9!important}
+.site-footer .footer-monogram span{color:#A6D8FF!important}
+.site-footer .footer-wedding-line{color:#D7EAF7!important}
+.fastnet-promo{border-top-color:rgba(166,216,255,.35)!important}
+.fastnet-kicker{color:#A6D8FF!important}
+.fastnet-promise{color:#F8F3E9!important}
+.fastnet-promise em{color:#A6D8FF!important}
+.fastnet-cta{
+  background:#A6D8FF!important;
+  color:#173B56!important;
+}
+.fastnet-cta:hover{background:#D7EAF7!important}
+.fastnet-credit{color:#D7EAF7!important}
+.fastnet-credit a{
+  color:#F8F3E9!important;
+  border-bottom-color:#A6D8FF!important;
+}
+.fastnet-credit a:hover,.fastnet-credit a:focus-visible{color:#A6D8FF!important}
+.fastnet-cta:focus-visible,.fastnet-credit a:focus-visible{
+  outline-color:#A6D8FF!important;
+}
