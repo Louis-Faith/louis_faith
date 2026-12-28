@@ -1771,3 +1771,26 @@ ls -lh '/mnt/data/louis-faith-cinematic-photo-movements-demo.zip'
 .programme-download{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin:28px auto 0;padding:14px 22px;background:#173B56;color:#fff!important;text-decoration:none;font-size:10px;font-weight:700;letter-spacing:1.2px;border:1px solid #8BBAD5;transition:transform .25s,background .25s}
 .programme-download:hover{background:#285D80;transform:translateY(-2px)}
 @media(max-width:600px){.wedding-programme-pages{gap:14px;margin-top:26px}.wedding-programme-page{padding:5px}.programme-download{width:100%;max-width:330px;font-size:9px;padding:13px 12px}}
+
+
+/* Text-only wedding programme: clean blue-and-white styling from the printed programme */
+.programme-content{max-width:980px;margin:42px auto 0;color:#243f57}
+.programme-event-heading{text-align:center;padding:28px 20px 30px;border:1px solid #c8dce8;background:#fff;box-shadow:0 12px 35px rgba(30,65,90,.06)}
+.programme-event-label{font-size:10px;letter-spacing:3px;font-weight:700;color:#6c9fbd;margin:0 0 12px}
+.programme-event-heading h3{font:italic 42px Georgia,serif;color:#23435e;margin:0 0 12px}
+.programme-event-heading p:not(.programme-event-label){font-size:13px;color:#52697b;margin:5px 0}
+.programme-schedule,.programme-roles{margin:38px auto 0;text-align:left}
+.programme-schedule>h3,.programme-roles>h3{font:600 30px Georgia,serif;color:#23435e;margin:0 0 18px}
+.programme-table-wrap{overflow-x:auto;background:#fff;border:1px solid #d5e4ec}
+.programme-table{width:100%;border-collapse:collapse;font-size:13px;color:#3c5366}
+.programme-table th{background:#23435e;color:#fff;text-align:left;padding:13px 18px;font-size:10px;letter-spacing:1.2px;text-transform:uppercase}
+.programme-table td{padding:12px 18px;border-bottom:1px solid #dce8ee}
+.programme-table tbody tr:nth-child(odd){background:#f2f8fb}
+.programme-table td:first-child{width:125px;font-weight:700;color:#23435e;white-space:nowrap}
+.programme-role-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.programme-role-card{background:#f3f9fc;border-top:5px solid #80b4d0;padding:20px 22px;color:#40596c}
+.programme-role-card h4{font:600 22px Georgia,serif;color:#23435e;margin:0 0 9px}
+.programme-role-card p{font-size:13px;line-height:1.9;margin:0}
+.programme-role-card .role-note{display:block;color:#6c9fbd;font-size:11px;margin-top:-3px}
+.programme-role-card .role-subheading{font:600 17px Georgia,serif;margin:15px 0 5px;color:#23435e}
+@media(max-width:640px){.programme-content{margin-top:28px}.programme-event-heading h3{font-size:34px}.programme-schedule>h3,.programme-roles>h3{font-size:25px}.programme-table{font-size:12px}.programme-table th,.programme-table td{padding:11px 10px}.programme-table td:first-child{width:88px}.programme-role-grid{grid-template-columns:1fr;gap:13px}.programme-role-card{padding:17px 18px}}
