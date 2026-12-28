@@ -1762,3 +1762,12 @@ ls -lh '/mnt/data/louis-faith-cinematic-photo-movements-demo.zip'
 .wedding-day-promise { color:#E4C991; font:500 10px/1.5 Montserrat,Arial,sans-serif; letter-spacing:.28em; }
 @keyframes weddingRevealIn { from { opacity:0; transform:translateY(24px) scale(.985); filter:blur(5px); } to { opacity:1; transform:translateY(0) scale(1); filter:blur(0); } }
 @media (max-width:480px) { .wedding-day-reveal { gap:10px; padding:25px 12px; } .wedding-day-eyebrow { letter-spacing:.2em; font-size:8px; } .wedding-day-promise { letter-spacing:.17em; font-size:9px; } }
+
+
+/* Official Louis & Faith programme: confined to the Programme section */
+.wedding-programme-pages{max-width:820px;margin:38px auto 0;display:grid;gap:22px}
+.wedding-programme-page{margin:0;padding:10px;background:#fff;border:1px solid #C8DDEA;box-shadow:0 12px 34px rgba(23,59,86,.09);overflow:hidden}
+.wedding-programme-page img{display:block;width:100%;height:auto}
+.programme-download{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin:28px auto 0;padding:14px 22px;background:#173B56;color:#fff!important;text-decoration:none;font-size:10px;font-weight:700;letter-spacing:1.2px;border:1px solid #8BBAD5;transition:transform .25s,background .25s}
+.programme-download:hover{background:#285D80;transform:translateY(-2px)}
+@media(max-width:600px){.wedding-programme-pages{gap:14px;margin-top:26px}.wedding-programme-page{padding:5px}.programme-download{width:100%;max-width:330px;font-size:9px;padding:13px 12px}}
