@@ -1157,8 +1157,8 @@ footer p{color:#EAF5FC!important}
 
 /* CINEMATIC COUNTDOWN — Louis & Faith powder blue / ivory film moment */
 .cinematic-countdown {
-  --count-blue: #A6D8FF;
-  --count-soft-blue: #C0E0F8;
+  --count-blue: #D9B978;
+  --count-soft-blue: #F0E3C9;
   --count-ivory: #FFFDF4;
   position: relative;
   isolation: isolate;
@@ -1170,7 +1170,7 @@ footer p{color:#EAF5FC!important}
   overflow: hidden;
   text-align: center;
   color: var(--count-ivory) !important;
-  background: #071a2d !important;
+  background: #09231f !important;
 }
 .cinematic-countdown::before {
   content: "";
@@ -1186,9 +1186,9 @@ footer p{color:#EAF5FC!important}
   inset: 0;
   z-index: 0;
   background-image:
-    linear-gradient(90deg, rgba(5,17,32,.67), rgba(8,24,43,.42) 50%, rgba(5,17,32,.58)),
-    linear-gradient(0deg, rgba(4,15,29,.62), rgba(4,15,29,.08) 48%, rgba(4,15,29,.28)),
-    radial-gradient(ellipse at center, transparent 10%, rgba(3,13,27,.32) 100%),
+    linear-gradient(90deg, rgba(5,25,21,.78), rgba(9,43,35,.52) 50%, rgba(5,25,21,.72)),
+    linear-gradient(0deg, rgba(4,22,18,.68), rgba(4,22,18,.08) 48%, rgba(4,22,18,.34)),
+    radial-gradient(ellipse at center, transparent 10%, rgba(3,18,15,.38) 100%),
     url("images/cinematic-countdown.webp?v=20261204-2");
   background-position: center, center, center, center 48%;
   background-size: cover, cover, cover, cover;
@@ -1743,3 +1743,22 @@ ls -lh '/mnt/data/louis-faith-cinematic-photo-movements-demo.zip'
 .fastnet-cta:focus-visible,.fastnet-credit a:focus-visible{
   outline-color:#A6D8FF!important;
 }
+
+/* Louis & Faith — emerald and champagne wedding-day cinematic reveal */
+.cinematic-countdown .countdown-live-message { color: var(--count-ivory); }
+.wedding-day-reveal {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 13px;
+  width: min(100%, 650px); margin: 4px auto 0; padding: clamp(24px,5vw,42px) 18px;
+  border: 1px solid rgba(217,185,120,.78);
+  background: linear-gradient(135deg, rgba(8,35,29,.78), rgba(20,67,55,.62), rgba(8,35,29,.82));
+  box-shadow: 0 18px 65px rgba(0,0,0,.24), inset 0 0 35px rgba(217,185,120,.07);
+  animation: weddingRevealIn 1.3s cubic-bezier(.2,.75,.25,1) both;
+}
+.wedding-day-reveal::before { content:""; position:absolute; inset:7px; border:1px solid rgba(242,232,213,.22); pointer-events:none; }
+.wedding-day-ornament { color:#D9B978; font-size:25px; text-shadow:0 0 22px rgba(217,185,120,.65); }
+.wedding-day-eyebrow { color:#F2E8D5; font:500 9px/1.5 Montserrat,Arial,sans-serif; letter-spacing:.32em; }
+.wedding-day-reveal strong { color:#FFF9EC; font:400 clamp(35px,7vw,65px)/1.05 "Cormorant Garamond",Georgia,serif; letter-spacing:.035em; text-shadow:0 3px 25px rgba(0,0,0,.28); }
+.wedding-day-reveal strong i { color:#D9B978; font-style:italic; }
+.wedding-day-promise { color:#E4C991; font:500 10px/1.5 Montserrat,Arial,sans-serif; letter-spacing:.28em; }
+@keyframes weddingRevealIn { from { opacity:0; transform:translateY(24px) scale(.985); filter:blur(5px); } to { opacity:1; transform:translateY(0) scale(1); filter:blur(0); } }
+@media (max-width:480px) { .wedding-day-reveal { gap:10px; padding:25px 12px; } .wedding-day-eyebrow { letter-spacing:.2em; font-size:8px; } .wedding-day-promise { letter-spacing:.17em; font-size:9px; } }

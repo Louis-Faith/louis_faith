@@ -5,18 +5,26 @@ const pad = value => String(value).padStart(2, "0");
 function updateCountdown() {
   const countdown = document.getElementById("countdown");
   if (!countdown) return;
-  let diff = weddingDate - new Date();
+  const now = new Date();
+  const malawiDate = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Africa/Blantyre", year: "numeric", month: "2-digit", day: "2-digit"
+  }).format(now);
+  const weddingDay = "2026-12-28";
 
-  if (diff <= 0) {
+  // Reveal the wedding-day design from midnight in Malawi.
+  if (malawiDate === weddingDay || now >= weddingDate) {
     const title = document.querySelector(".countdown-main-title");
     const kicker = document.querySelector(".countdown-kicker");
-    if (title) title.innerHTML = 'Today, our<br><em>forever begins.</em>';
+    const label = document.querySelector(".countdown-film-label");
+    if (title) title.innerHTML = 'The wait is over.<br><em>Today, forever begins.</em>';
     if (kicker) kicker.innerHTML = '<span></span> THE DAY WE HAVE DREAMED OF <span></span>';
-    countdown.innerHTML = '<p class="countdown-live-message">LOUIS &amp; FAITH · TODAY WE SAY “I DO”</p>';
+    if (label) label.textContent = 'A LOVE STORY BY LOUIS & FAITH';
+    countdown.innerHTML = '<div class="wedding-day-reveal"><span class="wedding-day-ornament">✦</span><span class="wedding-day-eyebrow">TWO HEARTS · ONE FOREVER</span><strong>LOUIS <i>&amp;</i> FAITH</strong><span class="wedding-day-promise">TODAY WE SAY “I DO”</span></div>';
     const footnote = document.querySelector(".countdown-footnote");
-    if (footnote) footnote.textContent = "The beginning of always.";
+    if (footnote) footnote.textContent = "28 December 2026 · The beginning of always.";
     return;
   }
+  let diff = weddingDate - now;
 
   const days = Math.floor(diff / 86400000);
   diff %= 86400000;
